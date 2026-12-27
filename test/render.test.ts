@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
+import {extendFontsModal} from '../dist/gui-fonts-modal.js';
 import PaintFontsButton from '../dist/paint-fonts-button.js';
 import webFontDialogs from '../dist/web-font-dialogs.js';
 import {webFontOwnsKeyEvent, webFonts} from '../dist/web-fonts.js';
@@ -62,3 +63,33 @@ for (const [locale, back, add, decline, allow] of [
         assert.deepEqual(answers, [false]);
     });
 }
+
+test('the GUI\'s fonts window offers web fonts, and names them in its list', () => {
+    const h = React.createElement as any;
+    const Message = ({id}: {id: string}) => h('span', null, id);
+    class Row extends React.Component<any> {
+        render () {
+            const {name, system} = this.props;
+            return h('div', null, h('b', null, name), h('i', null, system ? h(Message, {id: 'tw.fonts.system'}) : '12 KB'));
+        }
+    }
+    // As react-intl does it.
+    const ManageFont = Object.assign((props: any) => h(Row, {...props, intl: {locale: 'en'}}), {WrappedComponent: Row});
+    const AddFont = () => h('p', null, 'GUI form');
+    const FontsModal = (props: any) => h('main', null,
+        props.screen === '' ? h('div', null,
+            h('button', {onClick: props.onOpenSystemFonts}, 'System'),
+            h('button', {className: 'open', onClick: props.onOpenCustomFonts}, 'File')) : h(AddFont, {fontManager: props.fontManager}),
+        props.screen === '' && props.fonts.map((font: any, index: number) =>
+            h(ManageFont, {key: index, ...font, webFont: undefined, index, fontManager: props.fontManager})));
+    const Extended = extendFontsModal(FontsModal);
+    const draw = (screen: string, component: any = Extended) => renderToStaticMarkup(h(component, {
+        screen, intl: {locale: 'ja'}, fontManager: {}, onClose() {}, onOpenSystemFonts() {}, onOpenCustomFonts() {},
+        fonts: [{name: 'Web', system: true, webFont: {}}, {name: 'Arial', system: true}, {name: 'File', system: false}]
+    }));
+    const list = draw('');
+    assert.match(list, /<button>System<\/button><button type="button" class="open">Web フォントを追加<\/button>/);
+    assert.match(list, /<b>Web<\/b><i>Web フォント<\/i>.*<b>Arial<\/b><i><span>tw\.fonts\.system<\/span><\/i>.*<b>File<\/b><i>12 KB<\/i>/);
+    assert.match(draw('custom'), /tw-web-font-dialog__form/);
+    assert.equal(draw('system'), draw('system', FontsModal));
+});

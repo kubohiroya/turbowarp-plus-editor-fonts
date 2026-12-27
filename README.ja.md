@@ -14,6 +14,7 @@ TurboWarp Plus Editor の Web フォント。作品は、Google Fonts の小さ�
 | --- | --- |
 | `.`・`./web-fonts` | `webFonts`（カタログ）、`installWebFonts(vm, approve)`（VM のフォントの管理につなぎ、取得の前に `approve` で確かめ、作品に参照を残す）、`webFontEditor(manager)`、`withPackagerFontFallbacks(vm, run)`、`webFontOwnsKeyEvent(event)` |
 | `./web-font-dialogs` | `WebFontButton`、`WebFontForm`（カタログのフォントを代替フォントとともに追加する）、`WebFontApproval`（取得の前に確かめる。枠はホストが `DialogFrame` で渡す）、`webFontLabel` |
+| `./gui-fonts-modal` | `extendFontsModal(FontsModal)`。GUI のフォントの画面で、ファイルのフォントの代わりに Web フォントを追加できるようにし、一覧に「Web フォント」と示す |
 | `./paint-fonts-button` | ペイントエディターのツールバーの **フォント…** ボタン。ホストが `onOpen` を渡さないときは何も描画しない |
 | `./styles.css` | ダイアログとボタンのスタイルシート |
 

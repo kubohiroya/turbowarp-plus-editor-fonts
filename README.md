@@ -14,6 +14,7 @@ Web fonts for TurboWarp Plus Editor. A project chooses a font from a small catal
 | --- | --- |
 | `.` and `./web-fonts` | `webFonts` (the catalog), `installWebFonts(vm, approve)` (connects the VM's font manager, asks `approve` before fetching, and keeps the references in the project), `webFontEditor(manager)`, `withPackagerFontFallbacks(vm, run)` and `webFontOwnsKeyEvent(event)` |
 | `./web-font-dialogs` | `WebFontButton`, `WebFontForm` (adds a catalog font with its fallback), `WebFontApproval` (asks before fetching; the host passes its own `DialogFrame`) and `webFontLabel` |
+| `./gui-fonts-modal` | `extendFontsModal(FontsModal)`, which offers web fonts in the GUI's fonts window in the place of fonts from a file, and names them in its list |
 | `./paint-fonts-button` | The **Fonts…** button for the Paint Editor toolbar. It renders nothing unless the host passes `onOpen` |
 | `./styles.css` | The stylesheet for the dialogs and the button |
 

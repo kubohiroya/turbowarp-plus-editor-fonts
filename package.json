@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-plus-editor-fonts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Web fonts for TurboWarp Plus Editor: approve and load web fonts a project uses, the font dialogs, the Paint Editor fonts button, and fallbacks for packaged projects",
   "type": "module",
   "license": "MPL-2.0",
@@ -21,6 +21,10 @@
     "./web-font-dialogs": {
       "types": "./dist/web-font-dialogs.d.ts",
       "default": "./dist/web-font-dialogs.js"
+    },
+    "./gui-fonts-modal": {
+      "types": "./dist/gui-fonts-modal.d.ts",
+      "default": "./dist/gui-fonts-modal.js"
     },
     "./paint-fonts-button": {
       "types": "./dist/paint-fonts-button.d.ts",
